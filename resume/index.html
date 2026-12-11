@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="楊琇惠（Yang Hsiu-Hui）軟體工程師｜系統設計師履歷與作品展示精簡版，內建15頁互動動畫簡報播放器。">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light">
+  <!-- 嚴格 CSP：完全移除 'unsafe-inline' 與 'data:'，封鎖 object/embed 與外部連線 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>楊琇惠 Yang Hsiu-Hui｜履歷與作品集・動畫簡報</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="回到首頁">楊琇惠 YH <small>SOFTWARE ENGINEER · SYSTEM DESIGNER</small></a>
+    <nav class="nav" aria-label="主要導覽">
+      <a href="#slides">動畫履歷投影片</a>
+      <a href="#resume-summary">履歷精簡</a>
+      <a href="#portfolio">作品展示</a>
+      <a href="#contact">聯絡方式</a>
+    </nav>
+    <details class="mobile-nav">
+      <summary>選單</summary>
+      <nav aria-label="行動版導覽">
+        <a href="#slides">動畫履歷投影片</a>
+        <a href="#resume-summary">履歷精簡</a>
+        <a href="#portfolio">作品展示</a>
+        <a href="#contact">聯絡方式</a>
+      </nav>
+    </details>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="wrap hero" id="top">
+      <div>
+        <div class="eyebrow">RESUME &amp; PORTFOLIO · 2026</div>
+        <h1>楊琇惠<em>｜軟體工程師</em><br>系統設計與全端實作</h1>
+        <p class="lede">國立臺北科技大學電機系計算機組碩士，累積 3–4 年產業系統開發經驗。擅長 ASP.NET（C#、VB.NET）、MS SQL 與前端網頁整合，習慣先把需求與限制問清楚，再切出可驗證的小步驟，讓系統如期上線、後續好維護。</p>
+        <div class="tags">
+          <span class="tag">ASP.NET / C# / VB.NET</span>
+          <span class="tag">MS SQL 資料庫設計</span>
+          <span class="tag">HTML5 / CSS3 / JS / RWD</span>
+          <span class="tag">GPU 平行運算 · OpenGL</span>
+          <span class="tag">台北市萬華區｜隨時可上班</span>
+        </div>
+        <div class="actions">
+          <a class="button accent" href="#slides">▶ 播放 15 頁動畫履歷</a>
+          <a class="button primary" href="#portfolio">瀏覽作品集</a>
+          <a class="button" href="https://yanghsiuhui.github.io/Yang/" target="_blank" rel="noopener noreferrer">完整履歷站 ↗</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="個人摘要卡片">
+        <div class="portrait-row">
+          <!-- 建議將原 Base64 圖片儲存為同目錄下的 portrait.jpg，即可移除 img-src 'data:' 權限 -->
+          <img class="portrait" src="portrait.jpg" alt="楊琇惠個人頭像" width="92" height="92" decoding="async">
+          <div>
+            <h2>楊琇惠</h2>
+            <div class="sub">Yang Hsiu-Hui · 資訊工程 / 系統設計</div>
+          </div>
+        </div>
+        <p>致力於將複雜的業務流程轉化為結構清晰、易於維護的資訊系統，兼具後端資料架構與前端互動體驗設計能力。</p>
+        <div class="stats">
+          <div class="stat"><b>3–4 年</b><span>產業開發年資</span></div>
+          <div class="stat"><b>北科大</b><span>電機計算機碩士</span></div>
+          <div class="stat"><b>全端</b><span>.NET + SQL + Web</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Animated Slideshow Deck -->
+    <section class="section alt" id="slides">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">INTERACTIVE DECK · 15 SLIDES</div>
+            <h2>動畫履歷簡報播放器</h2>
+          </div>
+          <p class="section-intro">支援鍵盤左右方向鍵（← / →）、自動播放與全螢幕簡報模式，快速瀏覽完整學經歷與核心專案。</p>
+        </div>
+
+        <div class="deck-shell" id="deckShell" role="region" aria-roledescription="簡報播放器" aria-label="楊琇惠動畫履歷投影片">
+          <div class="deck-toolbar">
+            <div class="deck-title-group">
+              <span class="deck-badge">SLIDE DECK</span>
+              <span class="deck-counter" id="slideCounter" aria-live="polite">第 1 / 15 頁</span>
+            </div>
+            <div class="deck-controls">
+              <button type="button" class="ctrl-btn" id="prevBtn" aria-label="上一頁">← 上一頁</button>
+              <button type="button" class="ctrl-btn" id="playBtn" aria-pressed="false">▶ 自動播放</button>
+              <button type="button" class="ctrl-btn" id="nextBtn" aria-label="下一頁">下一頁 →</button>
+              <button type="button" class="ctrl-btn" id="fsBtn" aria-pressed="false">⛶ 全螢幕</button>
+            </div>
+          </div>
+
+          <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+
+          <div class="stage" id="slideStage">
+            <!-- Slide 1 -->
+            <article class="slide active" data-title="01 封面總覽">
+              <span class="slide-kicker anim-1">SLIDE 01 · PROFILE OVERVIEW</span>
+              <h3 class="anim-2">楊琇惠｜軟體工程師 &amp; 系統設計師</h3>
+              <p class="slide-lead anim-3">專注於企業資訊系統、資料庫架構與互動式 Web 應用開發，重視需求釐清、模組化設計與系統長期可維護性。</p>
+              <div class="slide-grid-3 anim-4">
+                <div class="s-box highlight">
+                  <div class="metric-big">3–4 年</div>
+                  <h4>實務開發經驗</h4>
+                  <p>橫跨製造進銷存、企業入口網、公文簽核與銀行駐點專案。</p>
+                </div>
+                <div class="s-box teal-top">
+                  <div class="metric-big">M.S.</div>
+                  <h4>國立臺北科技大學</h4>
+                  <p>電機工程系計算機組碩士，研究 GPU 與 OpenGL 平行視覺化模擬。</p>
+                </div>
+                <div class="s-box">
+                  <div class="metric-big">Full-Stack</div>
+                  <h4>核心技術棧</h4>
+                  <p>ASP.NET (C# / VB.NET)、MS SQL、HTML5/CSS3/JS 與 API 測試。</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 2 -->
+            <article class="slide" data-title="02 工程思維">
+              <span class="slide-kicker anim-1">SLIDE 02 · ENGINEERING MINDSET</span>
+              <h3 class="anim-2">我的開發原則：先對齊邊界，再小步驗證</h3>
+              <p class="slide-lead anim-3">面對跨部門系統需求，避免直接埋頭寫碼，而是透過結構化拆解降低返工成本。</p>
+              <div class="slide-grid-2 anim-4">
+                <div class="s-box highlight">
+                  <h4>1. 需求與限制前置釐清</h4>
+                  <p>確認資料流向、權限邊界、例外情境與既有資料庫相容性，將模糊需求轉為明確規格。</p>
+                </div>
+                <div class="s-box teal-top">
+                  <h4>2. 漸進式交付與可維護設計</h4>
+                  <p>切分可獨立驗證的功能里程碑，保持資料表正規化與程式碼高可讀性，方便團隊後續接手。</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 3 -->
+            <article class="slide" data-title="03 學歷背景">
+              <span class="slide-kicker anim-1">SLIDE 03 · EDUCATION</span>
+              <h3 class="anim-2">紮實的資訊科學與計算機工程訓練</h3>
+              <p class="slide-lead anim-3">從大學資工專題獲獎到研究所高效能圖學計算，奠定系統架構與演算法基礎。</p>
+              <div class="slide-grid-3 anim-4">
+                <div class="s-box highlight">
+                  <h4>國立臺北科技大學</h4>
+                  <p>電機工程系計算機組碩士（2015 畢業）。擔任計算機圖學助教，碩論探討 GPU 與 OpenGL 視覺化模擬。</p>
+                </div>
+                <div class="s-box teal-top">
+                  <h4>私立大同大學</h4>
+                  <p>資訊工程學系學士。畢業專題《行動導覽系統製作平台》榮獲專題競賽佳作肯定。</p>
+                </div>
+                <div class="s-box">
+                  <h4>臺北市立華江高中</h4>
+                  <p>二類組數理資訊學程畢業，培養嚴謹邏輯推理與問題分析習慣。</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 4 -->
+            <article class="slide" data-title="04 核心技術棧">
+              <span class="slide-kicker anim-1">SLIDE 04 · TECH STACK</span>
+              <h3 class="anim-2">前後端與資料庫整合能力矩陣</h3>
+              <p class="slide-lead anim-3">熟悉微軟企業級開發體系與標準 Web 技術，能獨立完成從資料表設計到前端介面實作。</p>
+              <div class="slide-grid-4 anim-4">
+                <div class="s-box teal-top">
+                  <h4>後端開發</h4>
+                  <p>C#、VB.NET、ASP.NET WebForms / MVC、RESTful API 串接。</p>
+                </div>
+                <div class="s-box teal-top">
+                  <h4>資料庫與目錄</h4>
+                  <p>MS SQL Server、資料表與索引設計、Stored Procedure、AD LDAP 查詢。</p>
+                </div>
+                <div class="s-box teal-top">
+                  <h4>前端與介面</h4>
+                  <p>HTML5、CSS3、JavaScript (ES6+)、RWD 響應式網頁與無障礙設計。</p>
+                </div>
+                <div class="s-box teal-top">
+                  <h4>驗證與工具</h4>
+                  <p>XML Schema (XSD) 驗證、Postman API 測試、Git 版本控制。</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 5 -->
+            <article class="slide" data-title="05 經歷：全鼎資訊">
+              <span class="slide-kicker anim-1">SLIDE 05 · EXPERIENCE I</span>
+              <h3 class="anim-2">全鼎資訊股份有限公司｜軟體工程師</h3>
+              <p class="slide-lead anim-3">負責企業製造與進銷存核心系統開發，確保庫存帳務與生產排程資料精準一致。</p>
+              <div class="slide-grid-2 anim-4">
+                <div class="s-box highlight">
+                  <h4>製造與進銷存系統實作</h4>
+                  <p>使用 ASP.NET、C# 與 VB 開發採購、入出庫、盤點與工單追蹤模組，支援多條件查詢與報表匯出。</p>
+                </div>
+                <div class="s-box">
+                  <h4>資料庫交易一致性維護</h4>
+                  <p>設計 MS SQL 關聯式資料表與預存程序，處理多步驟異動鎖定與異常回滾，降低帳務落差。</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 6 -->
+            <article class="slide" data-title="06 經歷：東祥資訊">
+              <span class="slide-kicker anim-1">SLIDE 06 · EXPERIENCE II</span>
+              <h3 class="anim-2">東祥資訊股份有限公司｜系統開發工程師</h3>
+              <p class="slide-lead anim-3">維運企業 Web 管理平台並建置集中式人員通訊錄系統，提升組織內部資訊流通效率。</p>
+              <div class="slide-grid-2 anim-4">
+                <div class="s-box highlight">
+                  <h4>集中式人員目錄系統</h4>
+                  <p>整合 Active Directory LDAP 查詢機制，自動同步組織架構與人員聯絡資訊，減少人工重複建檔。</p>
+                </div>
+                <div class="s-box">
+                  <h4>Web 管理平台功能迭代</h4>
+                  <p>優化既有後台權限控管與表單操作流程，強化輸入驗證與跨瀏覽器相容性。</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 7 -->
+            <article class="slide" data-title="07 經歷：德欣寰宇">
+              <span class="slide-kicker anim-1">SLIDE 07 · EXPERIENCE III</span>
+              <h3 class="anim-2">德欣寰宇股份有限公司｜ASP.NET 工程師</h3>
+              <p class="slide-lead anim-3">參與文件管理與流程簽核平台開發，落實嚴格的資料格式規範與介面互動體驗。</p>
+              <div class="slide-grid-2 anim-4">
+                <div class="s-box highlight">
+                  <h4>ASP.NET C# MVC 架構實作</h4>
+                  <p>依照 MVC 分層原則開發文件版本控管、分類檢索與權限檢視功能，提升程式碼可測試性。</p>
+                </div>
+                <div class="s-box">
+                  <h4>XML Schema (XSD) 資料交換驗證</h4>
+                  <p>撰寫並校驗 XSD 結構定義，確保跨系統公文與檔案中繼資料符合標準規範。</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 8 -->
+            <article class="slide" data-title="08 經歷：駐點與多元歷練">
+              <span class="slide-kicker anim-1">SLIDE 08 · EXPERIENCE IV</span>
+              <h3 class="anim-2">金融駐點與跨領域系統支援</h3>
+              <p class="slide-lead anim-3">累積金融機構高規範環境駐點與多元資訊專案經驗，具備高度資安與合規意識。</p>
+              <div class="slide-grid-2 anim-4">
+                <div class="s-box highlight">
+                  <h4>指南動力（駐點土地銀行專案）</h4>
+                  <p>遵循金融業內控與資安規範，協助系統功能測試、問題追蹤與文件整理，確保上線品質。</p>
+                </div>
+                <div class="s-box">
+                  <h4>多元軟體專案歷練</h4>
+                  <p>參與不同規模團隊之系統維護與功能擴充，能快速閱讀既有程式碼並定位問題根因。</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 9 -->
+            <article class="slide" data-title="09 碩士研究專題">
+              <span class="slide-kicker anim-1">SLIDE 09 · RESEARCH PROJECT</span>
+              <h3 class="anim-2">GPU 與 OpenGL 台灣沿海海嘯傳播模擬</h3>
+              <p class="slide-lead anim-3">結合數值計算與即時 3D 圖學渲染，將大規模地形與波浪演進數據轉化為直觀視覺化畫面。</p>
+              <div class="slide-grid-2 anim-4">
+                <div class="s-box teal-top">
+                  <h4>平行計算效能優化</h4>
+                  <p>利用 GPU 平行運算架構處理網格水深與波高迭代計算，大幅縮短大型地形模擬所需時間。</p>
+                </div>
+                <div class="s-box">
+                  <h4>即時 3D 地形與波場渲染</h4>
+                  <p>透過 OpenGL 繪製台灣周邊海域地形高程與動態水位變化，輔助災防情境觀察與分析。</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 10 -->
+            <article class="slide" data-title="10 作品：互動 Web 模擬器">
+              <span class="slide-kicker anim-1">SLIDE 10 · PORTFOLIO I</span>
+              <h3 class="anim-2">單頁式策略與經營管理模擬網頁專案</h3>
+              <p class="slide-lead anim-3">以純原生 HTML5、CSS3 與 JavaScript 打造的複雜狀態機互動網頁，部署於 GitHub Pages。</p>
+              <div class="slide-grid-2 anim-4">
+                <div class="s-box highlight">
+                  <h4>複雜狀態與數值平衡系統</h4>
+                  <p>設計多維度資源計算、事件觸發與回合制演進邏輯，所有狀態變更皆可即時回饋於介面。</p>
+                </div>
+                <div class="s-box">
+                  <h4>前端資安防禦實踐</h4>
+                  <p>導入嚴格 Content Security Policy（CSP）與 XSS 輸出編碼防護，杜絕不安全的動態注入。</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 11 -->
+            <article class="slide" data-title="11 作品：行動導覽平台">
+              <span class="slide-kicker anim-1">SLIDE 11 · PORTFOLIO II</span>
+              <h3 class="anim-2">行動導覽系統製作平台（專題佳作）</h3>
+              <p class="slide-lead anim-3">提供非技術人員透過視覺化後台快速編輯導覽路線、景點圖文與互動提示的整合平台。</p>
+              <div class="slide-grid-2 anim-4">
+                <div class="s-box teal-top">
+                  <h4>內容編輯與資料結構化</h4>
+                  <p>將景點座標、多媒體介紹與動線關聯封裝為標準化資料格式，支援行動端即時載入。</p>
+                </div>
+                <div class="s-box">
+                  <h4>使用者導向介面設計</h4>
+                  <p>簡化編輯流程與預覽機制，獲大學資訊工程畢業專題競賽佳作肯定。</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 12 -->
+            <article class="slide" data-title="12 系統分析與進修">
+              <span class="slide-kicker anim-1">SLIDE 12 · CONTINUOUS LEARNING</span>
+              <h3 class="anim-2">持續精進資訊管理、資安與系統架構</h3>
+              <p class="slide-lead anim-3">近年系統化研讀資訊管理、資料結構、資料庫系統與資訊安全，將理論內化為實務設計準則。</p>
+              <div class="slide-grid-3 anim-4">
+                <div class="s-box">
+                  <h4>資料庫與資料結構</h4>
+                  <p>深入正規化、交易隔離層級、查詢執行計畫與演算法複雜度評估。</p>
+                </div>
+                <div class="s-box highlight">
+                  <h4>資訊安全防護</h4>
+                  <p>熟悉 OWASP 常見弱點防禦、輸入驗證、最小權限原則與安全標頭配置。</p>
+                </div>
+                <div class="s-box">
+                  <h4>系統分析與設計</h4>
+                  <p>運用心智圖與結構化塑模工具梳理業務規則，提升跨團隊溝通精準度。</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 13 -->
+            <article class="slide" data-title="13 工作方法與協作">
+              <span class="slide-kicker anim-1">SLIDE 13 · COLLABORATION</span>
+              <h3 class="anim-2">高穩定度、重細節的團隊協作風格</h3>
+              <p class="slide-lead anim-3">在開發與維運過程中，重視文件紀錄、測試覆蓋與跨角色溝通。</p>
+              <div class="slide-grid-2 anim-4">
+                <div class="s-box teal-top">
+                  <h4>API 與介面契約先行</h4>
+                  <p>善用 Postman 建立完整測試集合與邊界案例，加速前後端並行開發與聯調除錯。</p>
+                </div>
+                <div class="s-box">
+                  <h4>問題根因分析（RCA）</h4>
+                  <p>遇到線上異常時先重現並釐清環境與版本差異，提出兼顧時效與根本解決的修補方案。</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 14 -->
+            <article class="slide" data-title="14 職涯目標與價值">
+              <span class="slide-kicker anim-1">SLIDE 14 · VALUE PROPOSITION</span>
+              <h3 class="anim-2">能為貴團隊帶來的核心價值</h3>
+              <p class="slide-lead anim-3">尋求軟體工程師、系統分析或資訊系統維運開發職務，能快速融入既有 .NET / Web 團隊。</p>
+              <div class="slide-grid-3 anim-4">
+                <div class="s-box highlight">
+                  <h4>即戰力與穩定度</h4>
+                  <p>熟悉企業內部系統開發生命週期，可立即承接功能開發、資料庫調整與系統維運。</p>
+                </div>
+                <div class="s-box teal-top">
+                  <h4>注重品質與資安</h4>
+                  <p>從資料驗證到前端輸出皆具備資安防護意識，降低系統上線後的維運風險。</p>
+                </div>
+                <div class="s-box">
+                  <h4>高度自律與學習力</h4>
+                  <p>具備長期規律自我管理與獨立解決技術難題的毅力，樂於分享知識與撰寫技術文件。</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 15 -->
+            <article class="slide" data-title="15 聯絡與作品連結">
+              <span class="slide-kicker anim-1">SLIDE 15 · CONTACT &amp; LINKS</span>
+              <h3 class="anim-2">感謝撥冗閱覽｜期待與您進一步交流</h3>
+              <p class="slide-lead anim-3">居住於臺北市萬華區，目前隨時可安排面試並可立即到職。</p>
+              <div class="slide-grid-2 anim-4">
+                <div class="s-box highlight">
+                  <h4>線上作品與完整履歷</h4>
+                  <p>歡迎造訪 GitHub 檢視網頁專案原始碼與完整版個人履歷網站。</p>
+                  <div class="pill-row">
+                    <span class="pill">github.com/yanghsiuhui</span>
+                    <span class="pill">yanghsiuhui.github.io/Yang</span>
+                  </div>
+                </div>
+                <div class="s-box teal-top">
+                  <h4>應徵職務方向</h4>
+                  <p>ASP.NET 軟體工程師、全端／後端工程師、系統設計師、資訊系統維運工程師。</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="deck-footer">
+            <div class="thumb-strip" id="thumbStrip" role="tablist" aria-label="投影片快速切換"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Resume Summary -->
+    <section class="section" id="resume-summary">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">EXPERIENCE &amp; EDUCATION</div>
+            <h2>經歷與學歷精簡</h2>
+          </div>
+          <p class="section-intro">聚焦企業核心資訊系統開發、資料庫架構維護與高規範金融專案駐點歷練。</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <time>2015 – 2023</time>
+            <div>
+              <h3>軟體工程師／系統開發工程師（全鼎資訊、東祥資訊、德欣寰宇、指南動力駐點土銀等）</h3>
+              <p>使用 ASP.NET（C#、VB.NET）、MS SQL 與前端技術開發製造進銷存、集中式人員通訊錄（整合 AD LDAP）、文件管理平台（MVC 與 XSD 驗證）及金融駐點系統維運測試。</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <time>2013 – 2015</time>
+            <div>
+              <h3>國立臺北科技大學｜電機工程系計算機組 碩士</h3>
+              <p>擔任計算機圖學教學助理，碩士論文《以 GPU 和 OpenGL 視覺化模擬台灣沿海海嘯傳播》。</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <time>2009 – 2013</time>
+            <div>
+              <h3>私立大同大學｜資訊工程學系 學士</h3>
+              <p>畢業專題《行動導覽系統製作平台》榮獲專題競賽佳作。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="section alt" id="portfolio">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">SELECTED WORKS</div>
+            <h2>精選作品與技術實作</h2>
+          </div>
+          <p class="section-intro">涵蓋前端互動模擬系統、高效能圖學計算與全端企業應用。</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="num">PROJECT 01</span>
+            <h3>單頁式互動策略與經營模擬網頁</h3>
+            <p>以純原生 HTML5、CSS3 與 JavaScript 實作多維度資源計算與狀態機，並導入嚴格 CSP 與 XSS 防護機制。</p>
+            <a class="card-link" href="https://yanghsiuhui.github.io/YangHH/" target="_blank" rel="noopener noreferrer">前往專案頁面</a>
+          </article>
+          <article class="card">
+            <span class="num">PROJECT 02</span>
+            <h3>GPU 與 OpenGL 沿海海嘯視覺化模擬</h3>
+            <p>結合平行計算與 3D 圖學渲染技術，加速大規模海域波浪傳播數值模擬並即時呈現地形動態。</p>
+            <a class="card-link" href="https://github.com/yanghsiuhui" target="_blank" rel="noopener noreferrer">檢視 GitHub</a>
+          </article>
+          <article class="card">
+            <span class="num">PROJECT 03</span>
+            <h3>完整版個人履歷與技術檔案庫</h3>
+            <p>收錄完整工作專案細節、系統架構說明與前端無障礙設計實踐範例。</p>
+            <a class="card-link" href="https://yanghsiuhui.github.io/Yang/" target="_blank" rel="noopener noreferrer">造訪完整履歷站</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="section-kicker">GET IN TOUCH</div>
+          <h2>聯絡與應徵資訊</h2>
+          <p class="section-intro">歡迎透過 GitHub 或完整履歷網站與我聯繫，期待有機會加入貴團隊貢獻所長。</p>
+        </div>
+        <div class="contact-list">
+          <a class="contact-box" href="https://github.com/yanghsiuhui" target="_blank" rel="noopener noreferrer">
+            GitHub 個人主頁
+            <span>https://github.com/yanghsiuhui</span>
+          </a>
+          <a class="contact-box" href="https://yanghsiuhui.github.io/Yang/" target="_blank" rel="noopener noreferrer">
+            完整履歷與作品網站
+            <span>https://yanghsiuhui.github.io/Yang/</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026-2017 楊琇惠 Yang Hsiu-Hui</span>
+    <a href="#top">回到頂部 ↑</a>
+  </footer>
+</body>
+</html>
